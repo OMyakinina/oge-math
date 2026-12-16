@@ -1,0 +1,134 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ОГЭ · Редактор чек-листа</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4fa;color:#312b45;font:15px/1.4 "Segoe UI",Arial,sans-serif}main,header,.bar{max-width:980px;margin:auto;padding:16px 24px}header{padding-top:32px}h1{font-size:30px;margin:6px 0 16px}small{font-size:12px;color:#795b89;font-weight:bold;letter-spacing:1.6px}button,input,textarea{font:inherit;color:inherit}button{background:#efeaf8;border:none;border-radius:9px;padding:9px 14px;font-weight:600;cursor:pointer}button:hover{filter:brightness(.95)}button:disabled{opacity:.42;cursor:default}.primary{background:#59417e;color:white}.pink{background:#f8dce8;color:#753650}.flex,.bar,.line,.tools{display:flex;align-items:center;gap:8px}.flex,.bar{flex-wrap:wrap}.sticky{position:sticky;top:0;background:#fffe;z-index:3;box-shadow:0 3px 14px #30204c0b}.bar{padding-block:10px}.push{margin-left:auto}input,textarea{border:1px solid #ddd6e9;border-radius:8px;padding:8px 10px;min-width:0;background:white}input:focus,textarea:focus{outline:2px solid #ad8ac8}#who{flex:1}p{margin:10px 0 0;color:#685d77;font-size:14px}section{border:1px solid #e8e2f1;background:white;border-radius:18px;margin:8px 0 24px;padding:22px}h2,h3{margin:0;font-size:22px;overflow-wrap:anywhere}h3{font-size:16px}.group{background:#efeaf9;color:#483568;padding:8px 12px;border-radius:7px;margin-top:12px}.num{color:#883c62;min-width:58px;font-weight:700}.row,.cols{display:grid;grid-template-columns:1fr 11% 23% 12%;align-items:center;min-height:42px;border-bottom:1px solid #eeeaf5}.row span{padding:7px 10px;overflow-wrap:anywhere;white-space:pre-wrap}.cols{text-align:center;font-size:13px;font-weight:bold;color:#6b5b7d}.cols span{padding:6px 3px;overflow-wrap:anywhere}.cols span:first-child{text-align:left;padding-left:10px}label{display:grid;position:relative;place-items:center;align-self:stretch;border-left:1px solid #eeeaf5}label:hover{background:#f7f5fc}label input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}i{width:20px;height:20px;border:1.5px solid #ab9cbc;border-radius:5px;display:grid;place-items:center}input:focus-visible+i{outline:2px solid #816aba}input:checked+i{background:#347767;color:white;border:0}input[value="2"]:checked+i{background:#946421}input[value="3"]:checked+i{background:#af4868}input:checked+i:before{content:'✓';font:bold 15px Arial}.line{padding-block:5px}.line textarea{flex:1;resize:vertical;min-height:40px;line-height:21px;overflow:hidden}.line input{width:84px}.tools{gap:3px}.tools button{padding:6px 9px;background:#f6f3fb}.tools button:last-child{color:#9e385d}.add{font-size:14px;margin:6px 0 12px}#status{font-size:14px;color:#695a7a}#notice{color:#773453}section,.line{scroll-margin:120px}footer{margin-bottom:60px}
+@media(max-width:680px){main,header,.bar{padding:10px}h1{font-size:23px}section{padding:10px}button{font-size:13px;padding:8px}.bar{gap:5px}.row,.cols{grid-template-columns:1fr 14% 25% 15%}.cols{font-size:11px}.row{font-size:13px}.line{flex-wrap:wrap}.tools{margin-left:auto}.group.line{padding:6px}.line textarea{min-width:55%}.line input{width:65px}.push{margin-left:0}h2{font-size:19px}}
+
+@media(max-width:680px){
+body{font-size:16px} header,main,.bar{padding:12px} header{padding-top:20px} #who{flex:1 1 100%;width:100%} input,textarea{font-size:16px} #day{flex:1;min-height:44px} button{min-height:44px;font-size:14px} .bar{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bar button{margin:0;white-space:normal} section{padding:12px;margin-bottom:16px} .cols{display:none} .row{grid-template-columns:1fr 1.4fr 1fr;gap:6px;padding:10px 0;align-items:stretch;min-height:0;font-size:15px} .row>span{grid-column:1/-1;padding:0 2px 3px;white-space:normal;font-weight:500} .row label{border:1px solid #ddd6e9;border-radius:9px;min-height:74px;padding:8px 3px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;text-align:center;font-size:12px;line-height:1.2;overflow-wrap:anywhere} .row label:after{content:attr(data-label);pointer-events:none} .row label input{z-index:1} .row label:has(input:checked){background:#f1edf8;border-color:#a28bb9} .row i{flex:none;width:22px;height:22px} .group{margin-top:16px} .line textarea{width:100%;min-height:48px} .tools button{min-width:44px} .sticky{position:static} #status{line-height:1.7} }
+</style>
+<body><header><small>ОГЭ &nbsp; / &nbsp; МАТЕМАТИКА</small><h1>Чек-лист по темам</h1>
+<div class="flex"><input id="who" placeholder="Имя ученика" maxlength="45"><input id="day" type="date" aria-label="Дата"><button id="clear">Очистить отметки</button></div>
+<p id="status"></p></header>
+<div class="sticky"><div class="bar"><button id="mode" class="pink"></button><button id="undo">↶ Отменить</button><button id="save" class="push">Сохранить HTML</button><button id="pdf" class="primary">Скачать PDF</button></div></div>
+<main><p id="hint"></p><p id="notice" role="status"></p><div id="list"></div><footer></footer></main>
+<script type="application/json" id="data">{"name":"","date":"","pages":[{"title":"Практика и вычисления","groups":[{"num":"1–5","title":"Практические задачи","rows":[{"t":"Шины · чтение маркировки, расчёт диаметра колеса","v":0},{"t":"Печи · объём парной и выбор подходящей модели","v":0},{"t":"Участки · план, масштаб и площадь объектов","v":0},{"t":"Квартиры · размеры комнат и расход материалов","v":0},{"t":"Тарифы · расчёт расходов и сравнение вариантов","v":0},{"t":"Листы бумаги · размеры и площади листов разных форматов","v":0},{"t":"Деревни · чтение схемы, длина пути и время в дороге","v":0}]},{"num":"6","title":"Вычисления","rows":[{"t":"Сложение и вычитание обыкновенных дробей","v":0},{"t":"Умножение и деление обыкновенных дробей","v":0},{"t":"Действия со смешанными числами","v":0},{"t":"Сложение и вычитание десятичных дробей","v":0},{"t":"Умножение и деление десятичных дробей","v":0},{"t":"Переход от обыкновенной дроби к десятичной и обратно","v":0},{"t":"Порядок действий, скобки и знаки чисел","v":0}]},{"num":"7","title":"Координатная прямая","rows":[{"t":"Определение координаты точки по делениям шкалы","v":0},{"t":"Сравнение чисел и определение знака выражения","v":0},{"t":"Оценка квадратного корня между соседними целыми числами","v":0}]},{"num":"8","title":"Алгебраические выражения","rows":[{"t":"Степени с целым показателем и их свойства","v":0},{"t":"Действия с квадратными корнями","v":0},{"t":"Упрощение буквенных выражений и подстановка значений","v":0}]},{"num":"9","title":"Уравнения","rows":[{"t":"Линейные уравнения со скобками и дробями","v":0},{"t":"Неполные квадратные уравнения","v":0},{"t":"Полные квадратные уравнения и выбор нужного корня","v":0}]}]},{"title":"Вероятность и алгебра","groups":[{"num":"10","title":"Вероятность","rows":[{"t":"Подсчёт всех равновозможных и благоприятных исходов","v":0},{"t":"Вероятность противоположного события","v":0},{"t":"Круги Эйлера · пересечение и объединение событий","v":0},{"t":"Дерево возможных исходов при нескольких испытаниях","v":0}]},{"num":"11","title":"Функции и графики","rows":[{"t":"Определение значения функции и аргумента по графику","v":0},{"t":"Прямая · связь наклона и точки пересечения с осью Oy с формулой","v":0},{"t":"Парабола · направление ветвей, вершина и нули","v":0},{"t":"Гипербола · расположение ветвей и знак коэффициента","v":0},{"t":"Сопоставление графиков с формулами по координатам точек","v":0}]},{"num":"12","title":"Расчёты по формуле","rows":[{"t":"Перевод величин в нужные единицы измерения","v":0},{"t":"Подстановка известных значений и вычисление результата","v":0},{"t":"Решение уравнения для нахождения неизвестной величины","v":0},{"t":"Выбор ответа с учётом смысла задачи","v":0}]},{"num":"13","title":"Неравенства","rows":[{"t":"Линейные неравенства и смена знака при делении на отрицательное число","v":0},{"t":"Квадратные неравенства · нули и знаки на промежутках","v":0},{"t":"Системы неравенств · пересечение решений","v":0},{"t":"Изображение решения на прямой, включение и исключение границ","v":0}]},{"num":"14","title":"Прогрессии","rows":[{"t":"Распознавание вида прогрессии по условию задачи","v":0},{"t":"Арифметическая прогрессия · разность и член с заданным номером","v":0},{"t":"Сумма первых членов арифметической прогрессии","v":0},{"t":"Геометрическая прогрессия · знаменатель и член с заданным номером","v":0},{"t":"Сумма первых членов геометрической прогрессии","v":0},{"t":"Определение номера члена по его значению","v":0}]}]},{"title":"Геометрия первой части","groups":[{"num":"15","title":"Треугольники","rows":[{"t":"Сумма углов треугольника и внешний угол","v":0},{"t":"Свойства равнобедренного и равностороннего треугольников","v":0},{"t":"Медиана, биссектриса и высота","v":0},{"t":"Средняя линия треугольника","v":0},{"t":"Подобие треугольников и отношения сторон","v":0},{"t":"Прямоугольный треугольник · острые углы и катет против угла 30°","v":0},{"t":"Теорема Пифагора · нахождение катета и гипотенузы","v":0},{"t":"Синус, косинус и тангенс острого угла","v":0}]},{"num":"16","title":"Окружность","rows":[{"t":"Центральные и вписанные углы, градусная мера дуги","v":0},{"t":"Хорды, касательные и секущие","v":0},{"t":"Вписанная окружность · центр и радиус","v":0},{"t":"Описанная окружность · центр и радиус","v":0},{"t":"Свойства вписанного и описанного четырёхугольников","v":0}]},{"num":"17","title":"Четырёхугольники и площади","rows":[{"t":"Параллелограмм · стороны, углы, высота и площадь","v":0},{"t":"Прямоугольник · диагонали, периметр и площадь","v":0},{"t":"Ромб · диагонали, углы и площадь","v":0},{"t":"Квадрат · связь стороны, диагонали и площади","v":0},{"t":"Трапеция · средняя линия, высота и площадь","v":0},{"t":"Площадь треугольника по основанию и высоте","v":0}]},{"num":"18","title":"Геометрия на клетчатой бумаге","rows":[{"t":"Длина отрезка и расстояние между точками","v":0},{"t":"Площадь фигуры по клеткам, разбиение и дополнение","v":0},{"t":"Нахождение угла и его тригонометрических функций","v":0}]},{"num":"19","title":"Геометрические утверждения","rows":[{"t":"Проверка утверждений о прямых, углах и треугольниках","v":0},{"t":"Проверка утверждений о четырёхугольниках и окружностях","v":0},{"t":"Поиск контрпримера для неверного утверждения","v":0}]}]},{"title":"Вторая часть","groups":[{"num":"20","title":"Алгебра повышенного уровня","rows":[{"t":"Уравнения · разложение на множители и замена переменной","v":0},{"t":"Дробно-рациональные уравнения и допустимые значения","v":0},{"t":"Неравенства · метод интервалов","v":0},{"t":"Системы уравнений · подстановка и сложение","v":0},{"t":"Системы неравенств · поиск общего решения","v":0}]},{"num":"21","title":"Текстовые задачи","rows":[{"t":"Движение навстречу и вдогонку","v":0},{"t":"Движение по течению и против течения","v":0},{"t":"Средняя скорость на всём пути","v":0},{"t":"Совместная работа и производительность","v":0},{"t":"Смеси, растворы и сплавы · доля вещества","v":0}]},{"num":"22","title":"Функции и графики","rows":[{"t":"Построение графиков с модулями","v":0},{"t":"Дробно-рациональные функции · выколотые точки","v":0},{"t":"Кусочно заданные функции · границы участков","v":0},{"t":"Графическое решение систем уравнений","v":0},{"t":"Поиск значений параметра по числу точек пересечения","v":0}]},{"num":"23","title":"Геометрия на вычисление","rows":[{"t":"Треугольники · подобие и пропорции для нахождения длин","v":0},{"t":"Четырёхугольники · нахождение отрезков, углов и площадей","v":0},{"t":"Окружность · вычисления с хордами, касательными и секущими","v":0}]},{"num":"24","title":"Геометрия на доказательство","rows":[{"t":"Треугольники · доказательство равенства и подобия","v":0},{"t":"Четырёхугольники · применение признаков и свойств","v":0},{"t":"Окружность · доказательство того, что точки лежат на одной окружности","v":0},{"t":"Запись доказательства с обоснованием каждого шага","v":0}]},{"num":"25","title":"Сложная геометрия","rows":[{"t":"Треугольники · дополнительные построения и подобие","v":0},{"t":"Четырёхугольники · отношения отрезков и площадей","v":0},{"t":"Окружность · сочетание свойств окружности и многоугольников","v":0}]}]}]}</script>
+<script>
+const $=q=>document.querySelector(q),labels=['Знаю','Частично знаю (стоит повторить)','Не знаю'],who=$('#who'),day=$('#day')
+let state=JSON.parse($('#data').textContent),editing=false,historyList=[],dirty=false
+const storageKey='oge-mobile-v1:'+(()=>{let h=2166136261;for(const c of $('#data').textContent){h=Math.imul(h^c.charCodeAt(0),16777619)}return (h>>>0).toString(16)})();
+try{const saved=localStorage.getItem(storageKey);if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed.pages))state=parsed}}catch(e){}
+who.value=state.name;day.value=state.date
+function touch(){dirty=true;$('#notice').textContent='';try{localStorage.setItem(storageKey,JSON.stringify(state));dirty=false}catch(e){}}
+function remember(){historyList.push(JSON.stringify(state.pages));if(historyList.length>80)historyList.shift();$('#undo').disabled=false}
+function change(fn){remember();fn();touch();draw()}
+function el(parent,tag,cls='',str=''){let e=document.createElement(tag);e.className=cls;e.textContent=str;parent.append(e);return e}
+function btn(parent,title,fn,cls='',tip=title){let b=el(parent,'button',cls,title);b.title=tip;b.setAttribute('aria-label',tip);b.onclick=fn;return b}
+function field(parent,obj,key,tip,small=false){
+let e=el(parent,small?'input':'textarea');e.value=obj[key];e.placeholder=tip;e.setAttribute('aria-label',tip);e.maxLength=small?10:key==='t'?400:110
+function fit(){if(!small){e.rows=1;e.style.height='auto';e.style.height=(e.scrollHeight+3)+'px'}}
+fit();let started=false;e.onfocus=()=>started=false;e.oninput=()=>{if(!started)remember();started=true;obj[key]=e.value;touch();fit()};return e}
+function tools(parent,arr,index,sets,kind){
+let panel=el(parent,'div','tools')
+for(let dir of [-1,1]){
+let dest=arr[index+dir]?arr:sets[sets.indexOf(arr)+dir]
+let b=btn(panel,dir<0?'↑':'↓',()=>change(()=>{let item=arr.splice(index,1)[0];dest.splice(dest===arr?index+dir:dir<0?dest.length:0,0,item)}),'',dir<0?'Переместить выше':'Переместить ниже')
+b.disabled=!dest}
+btn(panel,'×',()=>{if(kind==='подтему'||confirm('Удалить '+kind+' вместе с содержимым?'))change(()=>arr.splice(index,1))},'','Удалить '+kind)}
+function stats(){let counts=[0,0,0,0];for(let p of state.pages)for(let g of p.groups)for(let r of g.rows)counts[r.v]++
+$('#status').textContent=labels.map((l,i)=>l+' — '+counts[i+1]).join('   ·   ')+'   ·   Не проверяли — '+counts[0]}
+function add(arr,item){change(()=>arr.push(item));let e=document.getElementById('newField');if(e){e.focus();e.scrollIntoView({block:'center'});e.removeAttribute('id')}}
+function draw(){
+let list=$('#list'),foot=$('footer');list.replaceChildren();foot.replaceChildren();stats()
+$('#mode').textContent=editing?'Готово · к отметкам':'Редактировать темы'
+$('#undo').disabled=!historyList.length
+$('#hint').textContent=editing?'Меняйте текст прямо в полях. Стрелки переносят подтему и в соседнее задание. Сохраните HTML, чтобы продолжить позже.':'Выберите одну отметку в строке. Повторный клик снимает её. Сохраните HTML для дальнейшей работы или скачайте PDF для печати.'
+let pages=state.pages,groups=pages.map(p=>p.groups),rows=groups.flat().map(g=>g.rows)
+pages.forEach((p,a)=>{
+let s=el(list,'section')
+if(editing){let h=el(s,'div','line');let f=field(h,p,'title','Название раздела');if(!p.title)f.id='newField';tools(h,pages,a,[pages],'раздел')}
+else{el(s,'h2','',p.title);let c=el(s,'div','cols');['Что проверяем',...labels].forEach(t=>el(c,'span','',t))}
+p.groups.forEach((g,b)=>{
+let h=el(s,'div',editing?'group line':'group flex')
+if(editing){field(h,g,'num','№',true);let f=field(h,g,'title','Тема задания');if(!g.title)f.id='newField';tools(h,p.groups,b,groups,'задание')}
+else{el(h,'span','num',g.num?'№ '+g.num:'');el(h,'h3','',g.title)}
+g.rows.forEach((r,c)=>{
+let line=el(s,'div',editing?'line':'row')
+if(editing){let f=field(line,r,'t','Новая подтема');if(!r.t)f.id='newField';tools(line,g.rows,c,rows,'подтему')}
+else{el(line,'span','',r.t);labels.forEach((l,k)=>{let label=el(line,'label'),x=el(label,'input');label.dataset.label=l;x.type='checkbox';x.value=k+1;x.checked=r.v===k+1;x.setAttribute('aria-label',r.t+' — '+l);el(label,'i');x.onchange=()=>{remember();r.v=x.checked?k+1:0;line.querySelectorAll('input').forEach(y=>y.checked=+y.value===r.v);touch();stats()}})}
+})
+if(editing)btn(s,'＋ Подтема',()=>add(g.rows,{t:'',v:0}),'add')})
+if(editing)btn(s,'＋ Задание',()=>add(p.groups,{num:'',title:'',rows:[]}),'pink')})
+if(editing)btn(foot,'＋ Раздел',()=>add(pages,{title:'',groups:[]}),'primary')}
+$('#mode').onclick=()=>{editing=!editing;draw()}
+$('#undo').onclick=()=>{if(historyList.length){state.pages=JSON.parse(historyList.pop());touch();draw()}}
+who.oninput=day.oninput=()=>{state.name=who.value;state.date=day.value;touch()}
+$('#clear').onclick=()=>{if(confirm('Снять отметки и очистить имя и дату? Все темы останутся.')){who.value=day.value='';who.oninput();change(()=>state.pages.forEach(p=>p.groups.forEach(g=>g.rows.forEach(r=>r.v=0))))}}
+function download(blob,ext){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ОГЭ-'+(state.name||'чек-лист')+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('#save').onclick=()=>{let doc=document.documentElement.cloneNode(true);doc.querySelector('#list').replaceChildren();doc.querySelector('footer').replaceChildren();doc.querySelector('#data').textContent=JSON.stringify(state).replace(/</g,'\\u003c');download(new Blob(['<!doctype html>',doc.outerHTML],{type:'text/html;charset=utf-8'}),'html');dirty=false;$('#notice').textContent='Откройте скачанный HTML, чтобы продолжить с сохранёнными изменениями.'}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
+draw()
+
+function makePDF(){
+const canvas=document.createElement('canvas'),scale=3,W=794,H=1123
+canvas.width=W*scale;canvas.height=H*scale
+const ctx=canvas.getContext('2d');ctx.scale(scale,scale)
+const ink='#302a43',purple='#51406b',rose='#8a4264',edge='#d8d2e3'
+function font(size,bold){ctx.font=(bold?'bold ':'')+size+'px Arial'}
+function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
+function txt(t,x,y,size,color=ink,bold=false,center=false,max=700){font(size,bold);ctx.textAlign=center?'center':'left';ctx.fillStyle=color;ctx.fillText(t,x,y,max)}
+function wrap(t,width,size,bold=false){
+font(size,bold);let lines=[]
+for(let para of t.replace(/\s+/g,' ').split('\n')){let line=''
+for(let word of para.trim().split(/\s+/)){
+if(line&&ctx.measureText(line+' '+word).width>width){lines.push(line);line=''}
+for(let ch of word){if(ctx.measureText(line+ch).width>width){lines.push(line);line=''}line+=ch}
+if(line)line+=' '}
+lines.push(line.trim())}return lines}
+let layouts=[],page,y
+const cols=[46,454,524,666,748],mid=[489,595,707]
+function start(p,cont){
+let title=wrap(p.title+(cont?' (продолжение)':''),696,24,true)
+page={title,blocks:[]};layouts.push(page);y=146+title.length*28}
+function group(g,lines){let h=lines.length*18+12;page.blocks.push({g,lines,h});y+=h}
+for(let p of state.pages){
+start(p,false)
+for(let g of p.groups){
+let head=wrap(g.title,592,15,true),items=g.rows.map(r=>({r,lines:wrap(r.t,390,13.3)}))
+let size=items.reduce((a,x)=>a+Math.max(25,x.lines.length*17+6),head.length*18+12)
+if(page.blocks.length&&(y+head.length*18+12+(items[0]?Math.max(25,items[0].lines.length*17+6):0)>1048||y+size>1048&&size<=1048-146-page.title.length*28))start(p,true)
+group(g,head)
+for(let item of items){let h=Math.max(25,item.lines.length*17+6);if(y+h>1048){start(p,true);group(g,head)}
+page.blocks.push({...item,h});y+=h}
+}
+page.end=y}
+if(!layouts.length)throw Error('Добавьте раздел перед скачиванием.')
+let bytes=[],offset=[0],length=0,enc=new TextEncoder()
+function put(s){let data=typeof s==='string'?enc.encode(s):s;bytes.push(data);length+=data.length}
+function obj(n,s){offset[n]=length;put(n+' 0 obj\n'+s+'\n')}
+put('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>\nendobj')
+obj(2,'<< /Type /Pages /Count '+layouts.length+' /Kids ['+layouts.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] >>\nendobj')
+layouts.forEach((p,i)=>{
+rect(0,0,W,H,'white');txt('ОГЭ   /   МАТЕМАТИКА      •      ЧЕК-ЛИСТ',46,49,12,purple,true);txt((i+1)+'  /  '+layouts.length,699,49,12,purple,true)
+p.title.forEach((t,j)=>txt(t,46,83+j*28,24,ink,true))
+y=83+p.title.length*28
+txt('Ученик',46,y,13);txt(state.name,106,y,14,ink,false,false,405);rect(100,y+5,420,1,edge);txt('Дата',546,y,13);txt(state.date.split('-').reverse().join('.'),603,y,14);rect(588,y+5,160,1,edge)
+y+=17;rect(46,y,702,32,purple);txt('Что проверяем',56,y+21,13,'white',true);labels.forEach((l,k)=>{if(k===1){txt('Частично знаю',mid[k],y+13,11,'white',true,true);txt('(стоит повторить)',mid[k],y+26,11,'white',true,true)}else{txt(l,mid[k],y+21,12,'white',true,true)}})
+y+=32
+let extra=Math.max(0,Math.min(11,(1048-y-p.blocks.reduce((a,b)=>a+b.h,0))/Math.max(1,p.blocks.filter(x=>x.r).length)))
+for(let b of p.blocks){let h=b.h
+if(b.g){rect(46,y+4,702,h-4,'#eeeaf8');txt(b.g.num?'№ '+b.g.num:'',56,y+20,14,rose,true,false,78);b.lines.forEach((l,k)=>txt(l,142,y+20+18*k,15,purple,true))}
+else{h+=extra;b.lines.forEach((l,k)=>txt(l,56,y+(h-b.lines.length*17)/2+13+17*k,13.3))
+mid.forEach((x,k)=>{rect(cols[k+1],y,0.8,h,edge);ctx.strokeStyle='#9b8cb0';ctx.lineWidth=1;ctx.strokeRect(x-7,y+h/2-7,14,14)
+if(b.r.v===k+1){ctx.strokeStyle=['#347767','#946421','#af4868'][k];ctx.lineWidth=2.3;ctx.beginPath();ctx.moveTo(x-5,y+h/2);ctx.lineTo(x-1,y+h/2+4);ctx.lineTo(x+6,y+h/2-5);ctx.stroke()}})
+rect(46,y+h-1,702,.8,edge)}y+=h}
+txt('Пустая строка — ещё не проверяли. В каждой проверенной строке отметьте один вариант.',46,1080,12,purple)
+let jpg=Uint8Array.from(atob(canvas.toDataURL('image/jpeg',.95).split(',')[1]),ch=>ch.charCodeAt(0)),n=3+3*i
+obj(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /P '+(n+1)+' 0 R >> >> /Contents '+(n+2)+' 0 R >>\nendobj')
+obj(n+1,'<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream');put(jpg);put('\nendstream\nendobj\n')
+let cmd='q 595.28 0 0 841.89 0 0 cm /P Do Q'
+obj(n+2,'<< /Length '+cmd.length+' >>\nstream\n'+cmd+'\nendstream\nendobj')})
+let pos=length;put('xref\n0 '+offset.length+'\n0000000000 65535 f \n');offset.slice(1).forEach(o=>put(String(o).padStart(10,'0')+' 00000 n \n'));put('trailer\n<< /Size '+offset.length+' /Root 1 0 R >>\nstartxref\n'+pos+'\n%%EOF')
+return new Blob(bytes,{type:'application/pdf'})}
+$('#pdf').onclick=()=>{try{download(makePDF(),'pdf')}catch(e){alert('Не удалось создать PDF. '+e.message)}}
+</script></body></html>
+
